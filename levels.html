@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Brick Breaker — all levels</title>
+<style>
+  body { margin: 0; padding: 20px; background: #070b16; color: #e8ecff; font-family: system-ui, sans-serif; }
+  h1 { margin: 0 0 4px; } p { color: #aab3d6; margin: 0 0 16px; }
+  #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .lv { background: #101734; border-radius: 10px; padding: 8px; }
+  .lv canvas { width: 100%; display: block; border-radius: 6px; }
+  .lv b { display: block; margin-top: 6px; } .lv small { color: #9fb0ff; }
+</style></head><body>
+<h1>Brick Breaker — all levels</h1>
+<p>Levels 1–18 (the game repeats the 8 layouts and 12 backgrounds forever; every 6th level is a boss). Legend: orange ✸ explosive · grey steel (unbreakable) · ◎ portal pair · ⇄ sliding · numbers = hits.</p>
+<div id="grid"></div>
+<script>
+/* Mirrors the data in index.html (LEVELS, THEMES, BOSSES) so this page just draws a preview of each level. */
+const W = 800, H = 600, BW = 68, BH = 22, GAP = 4;
+const LEVELS = [
+  ['1111111111','1111111111','1111111111','1111111111'],
+  ['2222222222','1111111111','.111EE111.','..111111..'],
+  ['1.1.1.1.1.','2222222222','.1.1.1.1.1','2XX2222XX2','1111111111'],
+  ['....22....','...2EE2...','..211112..','.21111112.','..2XXXX2..','...2112...'],
+  ['3333333333','2222222222','1XE1111EX1','2.2.2.2.2.','1.1.1.1.1.'],
+  ['1111111111','MMMMMMMMMM','1111111111','MMMMMMMMMM','2222222222'],
+  ['1P11111111','2222222222','11E1111E11','2222222222','11111111P1'],
+  ['3MMMMMMMM3','2X2P22P2X2','1111EE1111','M1M1M1M1M1','3333333333'],
+];
+const THEMES = [
+  ['Deep Space','#0e1633','#070b16',190],['Neon Grid','#241040','#0b0518',280],['Aurora','#06261f','#030d0b',120],
+  ['Warp Speed','#050520','#000005',215],['The Matrix','#001a06','#000a02',130],['Plasma Storm','#200030','#000020',320],
+  ['Hyper Tunnel','#0a0a10','#000',45],['Synthwave Sunset','#1a0838','#0a0420',330],['Lightning Storm','#0b1424','#05080f',200],
+  ['Kaleidoscope','#10002a','#000',260],['Lava Lamp','#2a0800','#120200',15],['Bubble Bath','#06303a','#021218',170],
+];
+const BOSSES = [['Crimson Crusher',350,240,56],['The Splitter',285,220,52],['Orbitron',185,200,56]];
+const grid = document.getElementById('grid');
+function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
+
+for (let n = 1; n <= 18; n++) {
+  const boss = n % 6 === 0, th = THEMES[(n - 1) % 12];
+  const idx = (n - 1 - Math.floor(n / 6)) % LEVELS.length, bd = BOSSES[(n / 6 - 1) % 3];
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+  const bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, th[1]); bg.addColorStop(1, th[2]); c.fillStyle = bg; c.fillRect(0, 0, W, H);
+  const left = (W - 10 * (BW + GAP) + GAP) / 2;
+  if (boss) {
+    const x = W / 2 - bd[2] / 2, y = 90;
+    c.fillStyle = 'hsl(' + bd[1] + ',70%,38%)'; c.shadowColor = 'hsl(' + bd[1] + ',90%,55%)'; c.shadowBlur = 22; rr(c, x, y, bd[2], bd[3], 14); c.fill(); c.shadowBlur = 0;
+    c.fillStyle = '#ffe27a'; for (const e of [0.3, 0.7]) { c.beginPath(); c.arc(x + bd[2] * e, y + bd[3] * 0.4, 10, 0, 7); c.fill(); }
+    c.fillStyle = '#ff5577'; c.fillRect(x, y - 12, bd[2], 6);
+    if (bd[0] === 'Orbitron') for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 0.6;
+      c.fillStyle = 'hsl(' + (bd[1] + 40) + ',70%,50%)'; rr(c, W / 2 + Math.cos(a) * 190 - 17, y + bd[3] / 2 + Math.sin(a) * 68 - 11, 34, 22, 4); c.fill(); }
+  } else {
+    LEVELS[idx].forEach((row, r) => [...row].forEach((ch, col) => {
+      if (ch === '.') return;
+      const x = left + col * (BW + GAP), y = 70 + r * (BH + GAP), hue = (r * 38 + th[3]) % 360;
+      if (ch === 'X') { c.fillStyle = '#7d879c'; rr(c, x, y, BW, BH, 4); c.fill(); return; }
+      if (ch === 'E') { c.fillStyle = '#ff7a1a'; rr(c, x, y, BW, BH, 4); c.fill(); c.fillStyle = '#4a1200'; c.font = 'bold 16px system-ui'; c.textAlign = 'center'; c.fillText('✸', x + BW / 2, y + 17); return; }
+      if (ch === 'P') { c.strokeStyle = 'hsl(180,95%,65%)'; c.lineWidth = 3; c.beginPath(); c.ellipse(x + BW / 2, y + BH / 2, 28, 9, 0, 0, 7); c.stroke(); return; }
+      const hp = ch === 'M' ? 2 : +ch;
+      c.fillStyle = 'hsl(' + hue + ',75%,' + (38 + hp * 9) + '%)'; rr(c, x, y, BW, BH, 4); c.fill();
+      if (ch === 'M') { c.fillStyle = 'rgba(0,0,0,.45)'; c.font = 'bold 14px system-ui'; c.textAlign = 'center'; c.fillText('⇄', x + BW / 2, y + 17); }
+      else if (hp > 1) { c.fillStyle = 'rgba(0,0,0,.4)'; c.font = 'bold 13px system-ui'; c.textAlign = 'center'; c.fillText(hp, x + BW / 2, y + 16); }
+    }));
+  }
+  c.fillStyle = '#7ee0ff'; rr(c, W / 2 - 50, H - 44, 100, 12, 6); c.fill();
+  c.fillStyle = '#fff'; c.beginPath(); c.arc(W / 2, H - 60, 7, 0, 7); c.fill();
+  const d = document.createElement('div'); d.className = 'lv'; d.appendChild(cv);
+  d.insertAdjacentHTML('beforeend', '<b>Level ' + n + (boss ? ' — BOSS: ' + bd[0] : '') + '</b><small>' + th[0] + (boss ? '' : ' · layout ' + (idx + 1)) + '</small>');
+  grid.appendChild(d);
+}
+</script></body></html>

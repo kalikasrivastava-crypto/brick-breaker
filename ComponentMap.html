@@ -1,0 +1,116 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Component Map — Brick Breaker AI Opponent</title>
+<style>@page{size:1400px 960px;margin:0} body{margin:0;font-family:-apple-system,Helvetica Neue,Arial,sans-serif;background:#fff}
+.hd{padding:16px 24px 8px;display:flex;align-items:baseline;gap:14px} .hd h1{margin:0;font-size:28px;color:#1c1640}
+.hd span{border-left:2px solid #cfc6f0;padding-left:14px;color:#4a4180;font-size:15px}</style></head><body>
+<div class="hd"><h1>Component Map</h1><span>Example: Brick Breaker — AI Opponent (Versus AI mode)</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 880" width="1400" height="880" font-family="-apple-system,Helvetica Neue,Arial,sans-serif">
+<defs>
+<marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5b3fd1"/></marker>
+<marker id="ard" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#c07a00"/></marker>
+</defs>
+<rect width="1400" height="880" fill="#ffffff"/>
+<text x="24" y="-12" font-size="1"></text>
+<rect x="0" y="0" width="170" height="50" fill="#efeaff" stroke="#d9d0f5"/>
+<text x="85.0" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#2d2160">Actor</text><text x="85.0" y="41" text-anchor="middle" font-size="11" fill="#5d5390">(Role)</text>
+<rect x="170" y="0" width="200" height="50" fill="#5b3fa8" stroke="#ffffff" stroke-width="2"/>
+<text x="270.0" y="31" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">⚡  Trigger</text>
+<rect x="370" y="0" width="200" height="50" fill="#5b3fa8" stroke="#ffffff" stroke-width="2"/>
+<text x="470.0" y="31" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">⌨  Input</text>
+<rect x="570" y="0" width="200" height="50" fill="#5b3fa8" stroke="#ffffff" stroke-width="2"/>
+<text x="670.0" y="31" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">≡  Context</text>
+<rect x="770" y="0" width="200" height="50" fill="#5b3fa8" stroke="#ffffff" stroke-width="2"/>
+<text x="870.0" y="31" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">⚙  Processing</text>
+<rect x="970" y="0" width="200" height="50" fill="#5b3fa8" stroke="#ffffff" stroke-width="2"/>
+<text x="1070.0" y="31" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">✦  AI</text>
+<rect x="1170" y="0" width="200" height="50" fill="#5b3fa8" stroke="#ffffff" stroke-width="2"/>
+<text x="1270.0" y="31" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">➤  Output</text>
+<rect x="0" y="50" width="1400" height="128" fill="#f7f5ff" stroke="#e1dbf5"/>
+<text x="14" y="110.0" font-size="15" font-weight="700" fill="#2d2160">Player</text>
+<text x="14" y="126.0" font-size="11" fill="#6a6196">Human player</text>
+<rect x="0" y="178" width="1400" height="128" fill="#fff" stroke="#e1dbf5"/>
+<text x="14" y="238.0" font-size="15" font-weight="700" fill="#2d2160">Game Engine</text>
+<text x="14" y="254.0" font-size="11" fill="#6a6196">Orchestrator (game</text>
+<text x="14" y="267.0" font-size="11" fill="#6a6196">loop in the browser)</text>
+<rect x="0" y="306" width="1400" height="128" fill="#f7f5ff" stroke="#e1dbf5"/>
+<text x="14" y="366.0" font-size="15" font-weight="700" fill="#2d2160">Context</text>
+<text x="14" y="382.0" font-size="11" fill="#6a6196">Data sources</text>
+<rect x="0" y="434" width="1400" height="128" fill="#fff" stroke="#e1dbf5"/>
+<text x="14" y="494.0" font-size="15" font-weight="700" fill="#2d2160">AI Opponent</text>
+<text x="14" y="510.0" font-size="11" fill="#6a6196">Rule-based AI brain</text>
+<text x="14" y="523.0" font-size="11" fill="#6a6196">(not an LLM)</text>
+<rect x="0" y="562" width="1400" height="128" fill="#f7f5ff" stroke="#e1dbf5"/>
+<text x="14" y="622.0" font-size="15" font-weight="700" fill="#2d2160">Human Review</text>
+<text x="14" y="638.0" font-size="11" fill="#6a6196">Developer / playtester</text>
+<line x1="370" y1="0" x2="370" y2="690" stroke="#e1dbf5"/>
+<line x1="570" y1="0" x2="570" y2="690" stroke="#e1dbf5"/>
+<line x1="770" y1="0" x2="770" y2="690" stroke="#e1dbf5"/>
+<line x1="970" y1="0" x2="970" y2="690" stroke="#e1dbf5"/>
+<line x1="1170" y1="0" x2="1170" y2="690" stroke="#e1dbf5"/>
+<line x1="170" y1="0" x2="170" y2="690" stroke="#d0c6f0" stroke-width="2"/>
+<rect x="182" y="76" width="176" height="76" rx="9" fill="#f1ecff" stroke="#a99be0" stroke-width="1.3"/>
+<text x="270" y="103.0" text-anchor="middle" font-size="10.8" fill="#26214a">Starts a Versus AI match</text>
+<text x="270" y="118.0" text-anchor="middle" font-size="10.8" fill="#26214a">and picks the AI skill</text>
+<text x="270" y="133.0" text-anchor="middle" font-size="10.8" fill="#26214a">(Easy / Normal / Hard)</text>
+<rect x="182" y="204" width="176" height="76" rx="9" fill="#f1ecff" stroke="#a99be0" stroke-width="1.3"/>
+<text x="270" y="231.0" text-anchor="middle" font-size="10.8" fill="#26214a">Game loop starts</text>
+<text x="270" y="246.0" text-anchor="middle" font-size="10.8" fill="#26214a">(about 60 updates</text>
+<text x="270" y="261.0" text-anchor="middle" font-size="10.8" fill="#26214a">per second)</text>
+<rect x="382" y="76" width="176" height="76" rx="9" fill="#f1ecff" stroke="#a99be0" stroke-width="1.3"/>
+<text x="470" y="110.5" text-anchor="middle" font-size="10.8" fill="#26214a">Moves own paddle</text>
+<text x="470" y="125.5" text-anchor="middle" font-size="10.8" fill="#26214a">(mouse, touch or keys)</text>
+<rect x="382" y="204" width="176" height="76" rx="9" fill="#f1ecff" stroke="#a99be0" stroke-width="1.3"/>
+<text x="470" y="231.0" text-anchor="middle" font-size="10.8" fill="#26214a">Reads the game state:</text>
+<text x="470" y="246.0" text-anchor="middle" font-size="10.8" fill="#26214a">every ball's position</text>
+<text x="470" y="261.0" text-anchor="middle" font-size="10.8" fill="#26214a">and speed</text>
+<rect x="582" y="322" width="176" height="96" rx="9" fill="#f1ecff" stroke="#a99be0" stroke-width="1.3"/>
+<text x="592" y="351.5" text-anchor="start" font-size="10.8" fill="#26214a">• Skill preset: paddle speed,</text>
+<text x="592" y="366.5" text-anchor="start" font-size="10.8" fill="#26214a">  reaction time, aim error</text>
+<text x="592" y="381.5" text-anchor="start" font-size="10.8" fill="#26214a">• Walls / screen size</text>
+<text x="592" y="396.5" text-anchor="start" font-size="10.8" fill="#26214a">• Paddle width, power-ups</text>
+<rect x="782" y="204" width="176" height="76" rx="9" fill="#f1ecff" stroke="#a99be0" stroke-width="1.3"/>
+<text x="870" y="223.5" text-anchor="middle" font-size="10.8" fill="#26214a">FILTER: pick the most</text>
+<text x="870" y="238.5" text-anchor="middle" font-size="10.8" fill="#26214a">urgent ball (heading at the</text>
+<text x="870" y="253.5" text-anchor="middle" font-size="10.8" fill="#26214a">AI paddle, arriving first);</text>
+<text x="870" y="268.5" text-anchor="middle" font-size="10.8" fill="#26214a">ignore balls moving away</text>
+<rect x="982" y="456" width="176" height="84" rx="9" fill="#e3d8ff" stroke="#5b3fd1" stroke-width="2.2"/>
+<text x="1070" y="479.5" text-anchor="middle" font-size="10.8" fill="#26214a">Predictor brain: works out</text>
+<text x="1070" y="494.5" text-anchor="middle" font-size="10.8" fill="#26214a">where that ball will land</text>
+<text x="1070" y="509.5" text-anchor="middle" font-size="10.8" fill="#26214a">(incl. wall bounces), adds</text>
+<text x="1070" y="524.5" text-anchor="middle" font-size="10.8" fill="#26214a">an aim offset + small error</text>
+<rect x="1182" y="204" width="176" height="76" rx="9" fill="#dff5e6" stroke="#4aa56a" stroke-width="1.3"/>
+<text x="1270" y="231.0" text-anchor="middle" font-size="10.8" fill="#26214a">Moves the AI paddle toward</text>
+<text x="1270" y="246.0" text-anchor="middle" font-size="10.8" fill="#26214a">the target at limited speed;</text>
+<text x="1270" y="261.0" text-anchor="middle" font-size="10.8" fill="#26214a">ball is returned</text>
+<rect x="1182" y="76" width="176" height="76" rx="9" fill="#dff5e6" stroke="#4aa56a" stroke-width="1.3"/>
+<text x="1270" y="110.5" text-anchor="middle" font-size="10.8" fill="#26214a">Sees the result and</text>
+<text x="1270" y="125.5" text-anchor="middle" font-size="10.8" fill="#26214a">keeps playing</text>
+<rect x="1182" y="588" width="176" height="76" rx="9" fill="#fff1d6" stroke="#c07a00" stroke-width="2.2"/>
+<text x="1270" y="615.0" text-anchor="middle" font-size="10.8" fill="#26214a" font-weight="700">REVIEW GATE</text>
+<text x="1270" y="630.0" text-anchor="middle" font-size="10.8" fill="#26214a">Playtest each skill level;</text>
+<text x="1270" y="645.0" text-anchor="middle" font-size="10.8" fill="#26214a">approve or retune presets</text>
+<path d="M270,152 V204" fill="none" stroke="#5b3fd1" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M358,242 H382" fill="none" stroke="#5b3fd1" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M470,152 V204" fill="none" stroke="#5b3fd1" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M558,242 H782" fill="none" stroke="#5b3fd1" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M958,242 H970 V498 H982" fill="none" stroke="#5b3fd1" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M758,370 H970" fill="none" stroke="#5b3fd1" stroke-width="2"/>
+<circle cx="970" cy="370" r="4.5" fill="#5b3fd1"/>
+<text x="772" y="362" font-size="10.5" font-style="italic" fill="#5b3fd1">extra info given to the AI</text>
+<path d="M1158,498 H1170 V242 H1182" fill="none" stroke="#5b3fd1" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M1270,204 V152" fill="none" stroke="#5b3fd1" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M1270,280 V588" fill="none" stroke="#5b3fd1" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M1182,626 H670 V418" fill="none" stroke="#c07a00" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ard)"/>
+<text x="870" y="618" text-anchor="middle" font-size="10.5" font-style="italic" fill="#a06400">feedback: retune presets / fix behaviour</text>
+<text x="14" y="716" font-size="12" font-weight="700" fill="#2d2160">Legend</text>
+<rect x="84" y="704" width="22" height="14" rx="3" fill="#f1ecff" stroke="#a99be0" stroke-width="1.6"/><text x="114" y="716" font-size="11.5" fill="#26214a">Step / data source</text>
+<rect x="255.2" y="704" width="22" height="14" rx="3" fill="#e3d8ff" stroke="#5b3fd1" stroke-width="1.6"/><text x="285.2" y="716" font-size="11.5" fill="#26214a">AI step (creates the output)</text>
+<rect x="490.4" y="704" width="22" height="14" rx="3" fill="#dff5e6" stroke="#4aa56a" stroke-width="1.6"/><text x="520.4" y="716" font-size="11.5" fill="#26214a">Output the player sees</text>
+<rect x="687.2" y="704" width="22" height="14" rx="3" fill="#fff1d6" stroke="#c07a00" stroke-width="1.6"/><text x="717.2" y="716" font-size="11.5" fill="#26214a">Human review gate</text>
+<text x="852.0" y="716" font-size="11.5" fill="#26214a">━▶ data flow    ╌▶ review feedback</text>
+<text x="14" y="740" font-size="12" font-weight="700" fill="#2d2160">Notes</text>
+<text x="14" y="757" font-size="11.3" font-weight="400" fill="#2d2160">• The AI here is rule-based predictive game AI (it predicts where the ball will land and moves a paddle). No language model runs inside the game.</text>
+<text x="14" y="774" font-size="11.3" font-weight="400" fill="#2d2160">• Processing (filter: choose the urgent ball) is kept separate from the AI step (predict + aim), which is the step that creates the output (the AI paddle's target).</text>
+<text x="14" y="791" font-size="11.3" font-weight="400" fill="#2d2160">• The same AI brain drives "Watch AI play" demo mode, where it controls the player's paddle instead.</text>
+<text x="14" y="808" font-size="11.3" font-weight="400" fill="#2d2160">• Moves are made in real time (a decision every 0.05–0.28 s depending on skill), so a person cannot approve each move. The human review gate is a design-time check:</text>
+<text x="14" y="825" font-size="11.3" font-weight="400" fill="#2d2160">   the developer playtests the AI at each skill level and retunes the presets (in the code: DIFFICULTY and AI_BRAINS) before release.</text>
+</svg></body></html>
